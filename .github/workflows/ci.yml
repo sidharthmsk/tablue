@@ -47,9 +47,11 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo test --workspace
       - name: Generated TypeScript types match the Rust structs
+        # ts-rs leaves trailing spaces that the committed files don't have.
         run: |
-          if [ -n "$(git status --porcelain shared/generated)" ]; then
-            git status --porcelain shared/generated
+          new="$(git ls-files --others --exclude-standard shared/generated)"
+          if [ -n "$new" ] || ! git diff --ignore-space-at-eol --exit-code -- shared/generated; then
+            echo "$new"
             echo "Run 'npm run gen:types' and commit shared/generated."
             exit 1
           fi
