@@ -1,0 +1,42 @@
+{
+  "name": "tabula",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web,app -c blue,green,magenta \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:runtime\"",
+    "dev:api": "cargo watch -q -w crates -x 'run -p tabula-server'",
+    "dev:web": "vite",
+    "dev:runtime": "vite build -c vite.runtime.config.ts --watch --logLevel warn",
+    "build": "tsc -b && vite build && vite build -c vite.runtime.config.ts",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "gen:types": "cargo test -p tabula-core --lib export_bindings"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@tiptap/core": "^3.32.0",
+    "@tiptap/extension-list": "^3.32.0",
+    "@tiptap/extensions": "^3.32.0",
+    "@tiptap/markdown": "^3.32.0",
+    "@tiptap/pm": "^3.32.0",
+    "@tiptap/react": "^3.32.0",
+    "@tiptap/starter-kit": "^3.32.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  }
+}

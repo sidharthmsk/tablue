@@ -1,0 +1,79 @@
+/* Layout tokens shared by the record sheet and the views that reserve room for it. */
+:root { --tb-sheet-width: 480px; }
+@media (min-width: 1280px) { :root { --tb-sheet-width: 640px; } }
+
+/* Colors. The workspace sets these as classes on <html>; app frames set data-theme. */
+.tb-light, [data-theme='light'], [data-theme='white'] {
+  color-scheme: light;
+  --tb-bg: #FFFFFF; --tb-bg-subtle: #F7F6F3; --tb-bg-sunken: #FBFAF8; --tb-bg-hover: #EFEEEA;
+  --tb-bg-active: #EAE8E3; --tb-bg-muted: #F1EFEB;
+  --tb-line: #E7E5E0; --tb-line-soft: #EFEDE9; --tb-line-strong: #DDDAD3; --tb-line-dash: #CFCBC3;
+  --tb-text: #1E1D1B; --tb-text-2: #4F4C47; --tb-text-3: #6F6C66; --tb-code: #2E2C29;
+  --tb-accent: #2D6BDB; --tb-accent-ink: #1F55B8; --tb-accent-soft: #EEF3FC; --tb-accent-line: #A9C2F0;
+  --tb-cell-ring: #000000; --tb-range: #EFEEEA; --tb-ink-bg: #1E1D1B; --tb-ink-fg: #FFFFFF; --tb-star: #B7800F;
+  --tb-tag-gray: #EFEEEA; --tb-tag-gray-fg: #4F4C47; --tb-tag-blue: #E4EDFC; --tb-tag-blue-fg: #1F4F9E;
+  --tb-tag-green: #E3F1E7; --tb-tag-green-fg: #1D6236; --tb-tag-orange: #FCE9DC; --tb-tag-orange-fg: #8F3F10;
+  --tb-tag-purple: #EEE6F8; --tb-tag-purple-fg: #5B2E91; --tb-tag-red: #FBE4E1; --tb-tag-red-fg: #9A2F1F;
+  --tb-tag-yellow: #F8EFC9; --tb-tag-yellow-fg: #6E5409;
+  --tb-warn-soft: #FCF1E9; --tb-warn-text: #8F3F10; --tb-danger-line: #F0C8C1;
+  --tb-chart-1: #2F7A4B; --tb-chart-2: #7FA8EC; --tb-chart-3: #D9662F; --tb-chart-4: #CFCBC3;
+  --tb-backdrop: #E9E7E2; --tb-shadow: 0 24px 60px rgba(30, 29, 27, .14);
+  --tb-scrim: rgba(30, 29, 27, .22); --tb-scrim-strong: rgba(30, 29, 27, .45);
+  /* A band that separates a column header from its rows in every theme. */
+  --tb-bg-band: color-mix(in srgb, var(--tb-text) 5%, var(--tb-bg));
+}
+
+.tb-dark, [data-theme='dark'], [data-theme='black'] {
+  color-scheme: dark;
+  /* The elevation ladder reads the same way as light: cards (--tb-bg) lightest, a lane
+     (--tb-bg-sunken) under them, the view's canvas (--tb-bg-subtle) lowest. */
+  --tb-bg: #201F1D; --tb-bg-subtle: #141312; --tb-bg-sunken: #191817; --tb-bg-hover: #302E2A;
+  --tb-bg-active: #3A3733; --tb-bg-muted: #282623;
+  --tb-line: #363430; --tb-line-soft: #2A2825; --tb-line-strong: #43403B; --tb-line-dash: #55514A;
+  --tb-text: #ECEAE6; --tb-text-2: #B9B5AD; --tb-text-3: #98938B; --tb-code: #D9D6D0;
+  --tb-accent: #6B9AF2; --tb-accent-ink: #9DBDF6; --tb-accent-soft: #1D2638; --tb-accent-line: #34507F;
+  --tb-cell-ring: #FFFFFF; --tb-range: #2A2926; --tb-ink-bg: #ECEAE6; --tb-ink-fg: #191817; --tb-star: #E0B04A;
+  --tb-tag-gray: #2F2D2A; --tb-tag-gray-fg: #CFCBC3; --tb-tag-blue: #1C2B45; --tb-tag-blue-fg: #9CBDF5;
+  --tb-tag-green: #1B3326; --tb-tag-green-fg: #8FD0A6; --tb-tag-orange: #3D2516; --tb-tag-orange-fg: #F2A97A;
+  --tb-tag-purple: #2D2240; --tb-tag-purple-fg: #C9AEF0; --tb-tag-red: #3F1F1B; --tb-tag-red-fg: #F0A398;
+  --tb-tag-yellow: #3A3014; --tb-tag-yellow-fg: #E6CB73;
+  --tb-warn-soft: #33221A; --tb-warn-text: #F2A97A; --tb-danger-line: #5A2B25;
+  --tb-chart-1: #4C9A6A; --tb-chart-2: #7FA8EC; --tb-chart-3: #E07A45; --tb-chart-4: #55524C;
+  --tb-backdrop: #0E0D0C; --tb-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  --tb-scrim: rgba(0, 0, 0, .45); --tb-scrim-strong: rgba(0, 0, 0, .45);
+  --tb-bg-band: color-mix(in srgb, var(--tb-text) 6%, var(--tb-bg));
+}
+
+/* White and Black sit on top of Light and Dark: neutral greys, pure white or pure black surfaces. */
+.tb-light.tb-white, [data-theme='white'] {
+  --tb-bg: #FFFFFF; --tb-bg-subtle: #FAFAFA; --tb-bg-sunken: #FCFCFC; --tb-bg-hover: #F2F2F2;
+  --tb-bg-active: #EBEBEB; --tb-bg-muted: #F4F4F4;
+  --tb-line: #E8E8E8; --tb-line-soft: #F0F0F0; --tb-line-strong: #DCDCDC; --tb-line-dash: #CCCCCC;
+  --tb-text: #111111; --tb-text-2: #4A4A4A; --tb-text-3: #6E6E6E; --tb-code: #262626;
+  --tb-range: #F2F2F2; --tb-ink-bg: #111111; --tb-tag-gray: #F0F0F0; --tb-tag-gray-fg: #4A4A4A;
+  --tb-backdrop: #EAEAEA; --tb-shadow: 0 24px 60px rgba(0, 0, 0, .12); --tb-scrim-strong: rgba(0, 0, 0, .45);
+  --tb-bg-band: color-mix(in srgb, var(--tb-text) 5%, var(--tb-bg));
+}
+
+.tb-dark.tb-black, [data-theme='black'] {
+  /* Same ladder as dark, one step blacker: the canvas is the only pure black surface. */
+  --tb-bg: #101010; --tb-bg-subtle: #000000; --tb-bg-sunken: #080808; --tb-bg-hover: #242424;
+  --tb-bg-active: #2D2D2D; --tb-bg-muted: #191919;
+  --tb-line: #262626; --tb-line-soft: #1A1A1A; --tb-line-strong: #333333; --tb-line-dash: #454545;
+  --tb-text: #F2F2F2; --tb-text-2: #B4B4B4; --tb-text-3: #8A8A8A; --tb-code: #DADADA;
+  --tb-range: #1C1C1C; --tb-ink-bg: #F2F2F2; --tb-ink-fg: #000000; --tb-tag-gray: #222222; --tb-tag-gray-fg: #CFCFCF;
+  --tb-backdrop: #000000; --tb-shadow: 0 24px 60px rgba(0, 0, 0, .8); --tb-scrim-strong: rgba(0, 0, 0, .45);
+  --tb-bg-band: color-mix(in srgb, var(--tb-text) 6%, var(--tb-bg));
+}
+
+/* The user's accent (prefs.ts sets --tb-acc, --tb-on-accent and data-accent on <html>). Wins over the
+   palette's own accent. App frames have no data-accent, so they keep the palette and ink buttons. */
+html[data-accent] {
+  --tb-accent: var(--tb-acc);
+  --tb-accent-ink: color-mix(in srgb, var(--tb-acc) 55%, var(--tb-text));
+  --tb-accent-soft: color-mix(in srgb, var(--tb-acc) 15%, var(--tb-bg));
+  --tb-accent-line: color-mix(in srgb, var(--tb-acc) 45%, var(--tb-bg));
+  --tb-primary-bg: var(--tb-acc);
+  --tb-primary-fg: var(--tb-on-accent);
+  --tb-ring: var(--tb-acc);
+}

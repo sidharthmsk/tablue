@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tablue</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tablue" />
+    <script>
+      (function () {
+        var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var themes = ['system', 'light', 'dark', 'white', 'black'];
+        var c = g('tabula.theme');
+        // One-time switch from System to Black (migrateTheme in prefsModel.ts).
+        if (g('tabula.theme.blackDefault') !== '1') {
+          if (c === 'system') c = 'black';
+          try { if (c) localStorage.setItem('tabula.theme', c); localStorage.setItem('tabula.theme.blackDefault', '1'); } catch (e) {}
+        }
+        if (themes.indexOf(c) < 0) c = 'black';
+        var dark = c === 'dark' || c === 'black' || (c === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var acc = { blue: '#3B82F6', violet: '#8B5CF6', teal: '#14B8A6', green: '#22C55E', amber: '#F59E0B', rose: '#F43F5E', mono: '#E5E5E5' };
+        var a = g('tabula.accent'); if (!acc[a]) a = 'blue';
+        var n = Math.round(Number(g('tabula.textSize'))); if (!(n >= 13 && n <= 19)) n = 16;
+        var r = document.documentElement;
+        r.className = (dark ? 'tb-dark' : 'tb-light') + (c === 'black' ? ' tb-black' : c === 'white' ? ' tb-white' : '');
+        r.dataset.accent = a;
+        r.style.setProperty('--tb-acc', a === 'mono' && !dark ? '#111111' : acc[a]);
+        r.style.setProperty('--tb-on-accent', a === 'mono' && dark ? '#000000' : '#FFFFFF');
+        r.style.setProperty('--tb-scale', String(n / 13));
+        // The installed app's status bar takes the page background (the --tb-bg values in tokens.css).
+        document.querySelector('meta[name="theme-color"]').content = c === 'black' ? '#000000' : dark ? '#191817' : '#FFFFFF';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

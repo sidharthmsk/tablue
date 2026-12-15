@@ -1,0 +1,48 @@
+# Local development stack: Postgres for `make dev`, plus an optional server
+# built from this checkout. To self-host, use docker-compose.selfhost.yml.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: tabula
+      POSTGRES_PASSWORD: tabula
+      POSTGRES_DB: tabula
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tabula"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  server:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://tabula:tabula@db:5432/tabula
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8787}
+    ports:
+      - "${TABLUE_PORT:-8787}:8787"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Optional: only for the Meilisearch search backend (docs/search/README.md).
+  # Start it with `docker compose --profile search up -d meilisearch`.
+  meilisearch:
+    image: getmeili/meilisearch:v1
+    profiles: ["search"]
+    restart: unless-stopped
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-change-me-to-a-long-random-string}
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "127.0.0.1:7700:7700"
+    volumes:
+      - meilidata:/meili_data
+
+volumes:
+  pgdata:
+  meilidata:

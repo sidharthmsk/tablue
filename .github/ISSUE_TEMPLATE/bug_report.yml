@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in Tablue doesn't work the way it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a grid view
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tablue version or commit
+      placeholder: e.g. 0.1.0 or a1b2c3d
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      multiple: true
+      options:
+        - Chrome / Edge / other Chromium
+        - Safari (macOS)
+        - Safari web app (added to Dock or Home Screen)
+        - Safari (iOS / iPadOS)
+        - Firefox
+        - Other
+  - type: textarea
+    id: setup
+    attributes:
+      label: How you run Tablue
+      description: Docker Compose, a binary, reverse proxy, OIDC provider, search backend, file storage — whatever seems relevant.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server logs or browser console output
+      description: Remove passwords, tokens and personal data before pasting.
+      render: text
