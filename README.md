@@ -7,10 +7,39 @@ Notion than administer a database. Every Tablue table is a real Postgres table
 that `psql` can read, and the whole thing ships as one Rust binary with a React
 front end. No Redis, no queue, no cloud account.
 
-<!-- TODO: screenshots. Suggested: a grid view, a kanban board, the phone layout, and an app. -->
-<!-- ![Grid view](docs/screenshots/grid.png) -->
-<!-- ![Kanban view](docs/screenshots/kanban.png) -->
-<!-- ![On a phone](docs/screenshots/mobile.png) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/grid-dark.png">
+  <img src="docs/screenshots/grid-light.png" alt="An Invoices table in the grid view, with client links, status tags and a total" width="100%">
+</picture>
+
+**Kanban and calendar views** of the same table:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/kanban-dark.png">
+  <img src="docs/screenshots/kanban-light.png" alt="Projects on a kanban board, stacked by stage" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/calendar-dark.png">
+  <img src="docs/screenshots/calendar-light.png" alt="The same projects on a calendar by due date" width="49%">
+</picture>
+
+**Apps** run on your tables. This is the included Habits template:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dark.png">
+  <img src="docs/screenshots/app-light.png" alt="The Habits app showing one habit with its streak and a heatmap of the year" width="100%">
+</picture>
+
+**On a phone:**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mobile-grid-dark.png">
+  <img src="docs/screenshots/mobile-grid-light.png" alt="The Invoices grid on a phone" width="32%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mobile-app-dark.png">
+  <img src="docs/screenshots/mobile-app-light.png" alt="The Habits app on a phone" width="32%">
+</picture>
 
 ## Features
 
