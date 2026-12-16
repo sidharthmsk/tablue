@@ -1,7 +1,9 @@
 # Self-hosting Tablue with Docker Compose.
 #
 #   cp .env.example .env      # then set POSTGRES_PASSWORD and PUBLIC_URL
-#   docker compose -f docker-compose.selfhost.yml up -d --build
+#   docker compose -f docker-compose.selfhost.yml up -d
+#
+# That pulls the published image. Add --build to build this checkout instead.
 #
 # Open PUBLIC_URL (http://localhost:8787 by default); the first visit creates
 # the admin account. Put a reverse proxy with TLS in front for anything beyond
@@ -35,11 +37,10 @@ services:
       - internal
 
   tablue:
-    # Built from this checkout. TODO: once images are published, use e.g.
-    #   image: ghcr.io/<owner>/tablue:latest
-    # and drop `build`.
+    # Set TABLUE_IMAGE in .env to pin a version. `up --build` builds this
+    # checkout instead of pulling.
+    image: ${TABLUE_IMAGE:-ghcr.io/sidharthmsk/tablue:latest}
     build: .
-    image: ${TABLUE_IMAGE:-tablue:local}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://tabula:${POSTGRES_PASSWORD}@db:5432/tabula

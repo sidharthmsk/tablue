@@ -85,16 +85,16 @@ git clone https://github.com/sidharthmsk/tablue.git && cd tablue
 cp .env.example .env
 # Edit .env: set POSTGRES_PASSWORD to a long random string
 # (openssl rand -base64 32) and PUBLIC_URL to the address you'll use.
-docker compose -f docker-compose.selfhost.yml up -d --build
+docker compose -f docker-compose.selfhost.yml up -d
 ```
 
 Open <http://localhost:8787>. The first visit asks you to create the admin
 account; invite everyone else from **Settings → People**.
 
-The first build compiles the Rust server and takes a few minutes.
-
-<!-- TODO: once a container image is published, replace the build step with
-     `docker compose -f docker-compose.selfhost.yml pull`. -->
+This pulls `ghcr.io/sidharthmsk/tablue:latest`, built from `main` for amd64 and
+arm64. Set `TABLUE_IMAGE` in `.env` to pin another tag. To build the image from
+your checkout instead, add `--build`; compiling the Rust server takes a few
+minutes.
 
 ### Running it for real
 
@@ -104,8 +104,8 @@ The first build compiles the Rust server and takes a few minutes.
 - Back up the `pgdata` and `files` volumes together, or run `pg_dump` and copy
   the files volume. The database holds file metadata and the volume holds the
   bytes.
-- To upgrade, pull the new code and run the same `up -d --build`. Database
-  migrations run automatically on start.
+- To upgrade, run `docker compose -f docker-compose.selfhost.yml pull` and then
+  the same `up -d`. Database migrations run automatically on start.
 
 ## Configuration
 
