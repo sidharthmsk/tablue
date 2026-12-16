@@ -1,6 +1,18 @@
-# Tablue
+<p align="center">
+  <img src="public/icon-192.png" alt="Tablue logo" width="96">
+</p>
 
-Tables, views and small apps on your own Postgres.
+<h1 align="center">Tablue</h1>
+
+<p align="center">Tables, views and small apps on your own Postgres.</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?logo=apache&logoColor=white" alt="License: Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 18">
+  <img src="https://img.shields.io/badge/Rust-server-B7410E?logo=rust&logoColor=white" alt="Rust server">
+  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
+</p>
 
 Tablue is a lightweight, self-hosted table app for people who'd rather use
 Notion than administer a database. Every Tablue table is a real Postgres table
@@ -157,14 +169,6 @@ privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-<!-- TODO(license): choose a license and add a LICENSE file before publishing.
-     Until then, nobody else may legally use, copy or modify this code.
-     Options:
-     - AGPL-3.0: anyone running a modified Tablue as a service must publish
-       their changes. Common for self-hosted apps (Plausible, for example).
-     - MIT or Apache-2.0: permissive; anyone may use it, including in closed
-       products. Apache-2.0 adds an explicit patent grant.
-     - FSL / BSL (source-available): free to self-host, no competing hosted
-       service for a period, then converts to Apache/MIT. Not OSI open source. -->
+Tablue is licensed under the [Apache License 2.0](LICENSE).
 
-Not yet decided. A license will be added before the first public release.
+Copyright 2026 the Tablue authors.

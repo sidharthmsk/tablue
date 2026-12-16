@@ -64,5 +64,6 @@ swallowed in Safari.
 
 ## Licensing of contributions
 
-<!-- TODO(license): once a license is chosen, say here that contributions are
-     made under it (and whether a DCO sign-off or CLA is required). -->
+Tablue is licensed under the [Apache License 2.0](LICENSE). Contributions you
+submit are made under the same license, as its section 5 describes. There is
+no separate agreement to sign.
